@@ -1,0 +1,6 @@
+{
+  "name": "AgroSmart Curumaní",
+  "description": "Panel web técnico y administrativo para vigilancia fitosanitaria de cacao y plátano en Curumaní, Cesar.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

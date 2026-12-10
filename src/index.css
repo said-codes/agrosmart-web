@@ -1,0 +1,52 @@
+@import "tailwindcss";
+
+:root {
+  --color-primary: #2E7D32;
+  --color-primary-dark: #1B4D2E;
+  --color-primary-soft: #E3F1E4;
+  --color-bg: #F4F7F2;
+  --color-surface: #FFFFFF;
+  --color-ink: #1F2933;
+  --color-muted: #6B7280;
+  --color-line: #E3E8E0;
+  --color-warn: #F59E0B;
+  --color-warn-soft: #FEF3C7;
+  --color-danger: #C62828;
+  --color-danger-soft: #FDE4E4;
+  --color-cacao: #6D4C41;
+  --color-cacao-soft: #F1E7E1;
+  --color-sidebar: #14261B;
+  --color-sidebar-hover: #1E3828;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--color-bg);
+  color: var(--color-ink);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Leaflet map container integration */
+.leaflet-container {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  background: #e9efe6;
+  border-radius: 12px;
+}
+
+.leaflet-popup-content-wrapper {
+  border-radius: 12px;
+  border: 1px solid var(--color-line);
+  box-shadow: 0 8px 24px rgba(17, 24, 39, 0.08);
+}
