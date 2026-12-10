@@ -220,16 +220,16 @@ export function UsuariosView() {
         </p>
       </div>
 
-      <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-[var(--color-line)] bg-[var(--color-surface)] p-4">
+      <div className="agro-card flex flex-wrap items-center justify-between gap-4 p-5">
         <div className="flex flex-wrap items-center gap-3">
-          <div className="flex items-center gap-1 rounded-xl bg-[var(--color-bg)] p-1">
+          <div className="flex items-center gap-2">
             <button
               type="button"
               onClick={() => setTipo('productor')}
-              className={`rounded-lg px-3.5 py-1.5 text-xs font-medium transition-colors cursor-pointer ${
+              className={`rounded-[50px] px-4 py-1.5 text-xs font-semibold transition-colors cursor-pointer ${
                 tipo === 'productor'
-                  ? 'bg-[var(--color-surface)] text-[var(--color-ink)] shadow-xs'
-                  : 'text-[var(--color-muted)]'
+                  ? 'bg-[var(--primary)] text-white border border-[var(--primary)]'
+                  : 'bg-[var(--surface)] text-[var(--muted)] border border-[var(--line)] hover:text-[var(--ink)]'
               }`}
             >
               Productores
@@ -237,10 +237,10 @@ export function UsuariosView() {
             <button
               type="button"
               onClick={() => setTipo('personal')}
-              className={`rounded-lg px-3.5 py-1.5 text-xs font-medium transition-colors cursor-pointer ${
+              className={`rounded-[50px] px-4 py-1.5 text-xs font-semibold transition-colors cursor-pointer ${
                 tipo === 'personal'
-                  ? 'bg-[var(--color-surface)] text-[var(--color-ink)] shadow-xs'
-                  : 'text-[var(--color-muted)]'
+                  ? 'bg-[var(--primary)] text-white border border-[var(--primary)]'
+                  : 'bg-[var(--surface)] text-[var(--muted)] border border-[var(--line)] hover:text-[var(--ink)]'
               }`}
             >
               Personal técnico
@@ -248,13 +248,13 @@ export function UsuariosView() {
           </div>
 
           <div className="relative w-64">
-            <Search className="pointer-events-none absolute left-3 top-2.5 h-4 w-4 text-[var(--color-muted)]" />
+            <Search className="pointer-events-none absolute left-3.5 top-3 h-4 w-4 text-[var(--muted)]" />
             <input
               type="search"
               value={busqueda}
               onChange={(e) => setBusqueda(e.target.value)}
               placeholder="Buscar por nombre o vereda..."
-              className={`${INPUT_BASE_CLASS} pl-9`}
+              className={`${INPUT_BASE_CLASS} pl-10`}
             />
           </div>
         </div>

@@ -122,10 +122,10 @@ export function TableroView({
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[var(--color-line)] bg-[var(--color-surface)] px-5 py-3 text-xs text-[var(--color-muted)]">
+      <div className="agro-card flex flex-wrap items-center justify-between gap-3 px-6 py-4 text-[14px] text-[var(--muted)]">
         <span>
           Indicadores consolidados de vigilancia en Curumaní{' '}
-          <strong className="text-[var(--color-ink)]">
+          <strong className="text-[var(--ink)]">
             {data?.nota_demo || '[EJEMPLO – por validar]'}
           </strong>
         </span>
@@ -135,7 +135,7 @@ export function TableroView({
       </div>
 
       {/* 4 KPIs */}
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
         <KpiCard
           loading={loading}
           titulo="Diagnósticos (7 días)"
@@ -174,15 +174,15 @@ export function TableroView({
         />
       </div>
 
-      {/* Gráficos de barras */}
-      <div className="grid gap-6 lg:grid-cols-2">
-        <section className="rounded-2xl border border-[var(--color-line)] bg-[var(--color-surface)] p-5">
+      {/* Gráficos de barras en grid de 12 columnas */}
+      <div className="grid gap-6 lg:grid-cols-12">
+        <section className="agro-card lg:col-span-6 p-6">
           <div className="mb-4 flex items-center justify-between gap-2">
             <div>
-              <h2 className="text-sm font-semibold text-[var(--color-ink)]">
+              <h2 className="text-base font-bold text-[var(--ink)]">
                 Diagnósticos por semana
               </h2>
-              <p className="text-xs text-[var(--color-muted)]">
+              <p className="text-[14px] text-[var(--muted)]">
                 Total enviados desde la app móvil frente a casos confirmados
               </p>
             </div>
@@ -190,7 +190,7 @@ export function TableroView({
           {loading ? (
             <div className="h-[240px] rounded-xl bg-[#F2F5F0] animate-pulse" />
           ) : semanas.length === 0 ? (
-            <p className="py-16 text-center text-xs text-[var(--color-muted)]">
+            <p className="py-16 text-center text-[14px] text-[var(--muted)]">
               Sin historial semanal disponible.
             </p>
           ) : (
@@ -200,7 +200,7 @@ export function TableroView({
                 {
                   label: 'Total diagnósticos',
                   data: semanas.map((s) => s.total),
-                  color: '#81C784',
+                  color: '#6D4C41',
                 },
                 {
                   label: 'Confirmados',
@@ -212,19 +212,19 @@ export function TableroView({
           )}
         </section>
 
-        <section className="rounded-2xl border border-[var(--color-line)] bg-[var(--color-surface)] p-5">
+        <section className="agro-card lg:col-span-6 p-6">
           <div className="mb-4">
-            <h2 className="text-sm font-semibold text-[var(--color-ink)]">
+            <h2 className="text-base font-bold text-[var(--ink)]">
               Casos por vereda (30 días)
             </h2>
-            <p className="text-xs text-[var(--color-muted)]">
+            <p className="text-[14px] text-[var(--muted)]">
               Distinción entre reportes recibidos y casos confirmados (RN-11)
             </p>
           </div>
           {loading ? (
             <div className="h-[240px] rounded-xl bg-[#F2F5F0] animate-pulse" />
           ) : casosVereda.length === 0 ? (
-            <p className="py-16 text-center text-xs text-[var(--color-muted)]">
+            <p className="py-16 text-center text-[14px] text-[var(--muted)]">
               Sin casos reportados en los últimos 30 días.
             </p>
           ) : (
@@ -234,12 +234,12 @@ export function TableroView({
                 {
                   label: 'Reportados',
                   data: casosVereda.map((v) => v.reportados),
-                  color: '#D97706',
+                  color: '#6D4C41',
                 },
                 {
                   label: 'Confirmados',
                   data: casosVereda.map((v) => v.confirmados),
-                  color: '#C62828',
+                  color: '#2E7D32',
                 },
               ]}
             />
@@ -249,20 +249,20 @@ export function TableroView({
 
       {/* Riesgo actual por vereda + Últimos reportes */}
       <div className="grid gap-6 xl:grid-cols-12">
-        <section className="xl:col-span-5 rounded-2xl border border-[var(--color-line)] bg-[var(--color-surface)] p-5">
+        <section className="agro-card xl:col-span-5 p-6">
           <div className="mb-4 flex items-center justify-between gap-2">
             <div>
-              <h2 className="text-sm font-semibold text-[var(--color-ink)]">
+              <h2 className="text-base font-bold text-[var(--ink)]">
                 Riesgo climático actual por vereda
               </h2>
-              <p className="text-xs text-[var(--color-muted)]">
+              <p className="text-[14px] text-[var(--muted)]">
                 Calculado en el backend con los umbrales vigentes
               </p>
             </div>
             <button
               type="button"
               onClick={() => onNavigate('/clima')}
-              className="inline-flex items-center gap-1 text-xs font-medium text-[var(--color-primary)] hover:underline cursor-pointer"
+              className="inline-flex items-center gap-1 text-xs font-semibold text-[var(--primary)] hover:underline cursor-pointer"
             >
               <span>Ver clima</span>
               <ArrowRight className="h-3.5 w-3.5" />

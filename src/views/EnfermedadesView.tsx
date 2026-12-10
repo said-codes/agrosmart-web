@@ -137,17 +137,17 @@ export function EnfermedadesView() {
   return (
     <div className="grid gap-6 lg:grid-cols-12 items-start">
       {/* Lista izquierda */}
-      <aside className="lg:col-span-4 rounded-2xl border border-[var(--color-line)] bg-[var(--color-surface)] overflow-hidden">
-        <div className="border-b border-[var(--color-line)] px-5 py-4">
-          <h2 className="text-sm font-semibold text-[var(--color-ink)]">
+      <aside className="agro-card lg:col-span-4 overflow-hidden">
+        <div className="border-b border-[var(--line)] px-6 py-4">
+          <h2 className="text-base font-bold text-[var(--ink)]">
             Catálogo fitosanitario
           </h2>
-          <p className="mt-0.5 text-xs text-[var(--color-muted)]">
+          <p className="mt-0.5 text-[14px] text-[var(--muted)]">
             Selecciona una enfermedad para editar o publicar versión
           </p>
         </div>
 
-        <div className="divide-y divide-[var(--color-line)]">
+        <div className="divide-y divide-[var(--line)]">
           {lista.map((item) => {
             const isSelected = item.id === selectedId;
             return (
@@ -155,24 +155,24 @@ export function EnfermedadesView() {
                 key={item.id}
                 type="button"
                 onClick={() => seleccionar(item)}
-                className={`w-full px-5 py-4 text-left transition-colors cursor-pointer ${
+                className={`w-full px-6 py-4 text-left transition-colors cursor-pointer ${
                   isSelected
-                    ? 'bg-[var(--color-primary-soft)]/60'
-                    : 'hover:bg-[var(--color-bg)]'
+                    ? 'bg-[var(--primary-soft)]/60'
+                    : 'hover:bg-[var(--bg)]'
                 }`}
               >
                 <div className="flex items-center justify-between gap-2">
-                  <span className="text-sm font-semibold text-[var(--color-ink)]">
+                  <span className="text-sm font-bold text-[var(--ink)]">
                     {item.nombre}
                   </span>
                   <AppChip tone={item.cultivo === 'Cacao' ? 'cacao' : 'success'}>
                     {item.cultivo}
                   </AppChip>
                 </div>
-                <p className="mt-1 text-xs italic text-[var(--color-muted)]">
+                <p className="mt-1 text-xs italic text-[var(--muted)]">
                   {item.nombre_cientifico}
                 </p>
-                <p className="mt-1.5 text-[11px] font-medium text-[var(--color-primary-dark)] tabular-nums">
+                <p className="mt-1.5 text-xs font-semibold text-[var(--primary-dark)] tabular-nums">
                   Versión publicada: v{item.version_publicada} ·{' '}
                   {item.es_ejemplo ? '[EJEMPLO – por validar]' : 'Validada'}
                 </p>
@@ -185,7 +185,7 @@ export function EnfermedadesView() {
       {/* Editor derecho */}
       {activa && (
         <section className="lg:col-span-8 space-y-6">
-          <div className="rounded-2xl border border-[var(--color-line)] bg-[var(--color-surface)] p-6 space-y-5">
+          <div className="agro-card p-6 space-y-5">
             <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--color-line)] pb-4">
               <div>
                 <h2 className="text-lg font-bold text-[var(--color-ink)]">

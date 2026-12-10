@@ -38,7 +38,7 @@ export function ModalFormulario({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-[#0F1F15]/55 p-4"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-[#10261A]/60 p-4"
       role="dialog"
       aria-modal="true"
       aria-labelledby="modal-titulo"
@@ -46,17 +46,17 @@ export function ModalFormulario({
         if (e.target === e.currentTarget) onCerrar();
       }}
     >
-      <div className="w-full max-w-lg rounded-2xl border border-[var(--color-line)] bg-[var(--color-surface)] shadow-xl overflow-hidden">
-        <div className="flex items-start justify-between gap-3 border-b border-[var(--color-line)] px-6 py-4">
+      <div className="w-full max-w-lg rounded-[16px] border border-[var(--line)] bg-[var(--surface)] shadow-xl overflow-hidden">
+        <div className="flex items-start justify-between gap-3 border-b border-[var(--line)] px-6 py-4">
           <div>
             <h2
               id="modal-titulo"
-              className="text-lg font-semibold text-[var(--color-ink)]"
+              className="text-lg font-bold text-[var(--ink)]"
             >
               {titulo}
             </h2>
             {subtitulo && (
-              <p className="mt-0.5 text-xs text-[var(--color-muted)]">
+              <p className="mt-0.5 text-[14px] text-[var(--muted)]">
                 {subtitulo}
               </p>
             )}
@@ -65,7 +65,7 @@ export function ModalFormulario({
             type="button"
             onClick={onCerrar}
             aria-label="Cerrar ventana"
-            className="rounded-lg p-1.5 text-[var(--color-muted)] hover:bg-[var(--color-bg)] hover:text-[var(--color-ink)] cursor-pointer"
+            className="rounded-lg p-1.5 text-[var(--muted)] hover:bg-[var(--bg)] hover:text-[var(--ink)] cursor-pointer"
           >
             <X className="h-4 w-4" />
           </button>
@@ -74,14 +74,14 @@ export function ModalFormulario({
         <form onSubmit={onSubmit}>
           <div className="max-h-[70vh] overflow-y-auto space-y-4 px-6 py-5">
             {error && (
-              <div className="rounded-xl border border-[#F8C6C6] bg-[var(--color-danger-soft)] px-3.5 py-2.5 text-xs font-medium text-[var(--color-danger)]">
+              <div className="rounded-xl border border-[#F8C6C6] bg-[var(--danger-soft)] px-3.5 py-2.5 text-xs font-semibold text-[var(--danger)]">
                 {error}
               </div>
             )}
             {children}
           </div>
 
-          <div className="flex items-center justify-end gap-2.5 border-t border-[var(--color-line)] bg-[#F9FBF8] px-6 py-4">
+          <div className="flex items-center justify-end gap-3 border-t border-[var(--line)] bg-[var(--bg)]/60 px-6 py-4">
             <AppButton
               variant="secundario"
               onClick={onCerrar}

@@ -89,29 +89,29 @@ export function LoginView({ onSuccess }: LoginViewProps) {
 
       {/* Tarjeta de acceso a la derecha */}
       <div className="lg:col-span-6 flex items-center justify-center p-6 sm:p-12">
-        <div className="w-full max-w-md rounded-2xl border border-[var(--color-line)] bg-[var(--color-surface)] p-8">
+        <div className="agro-card w-full max-w-md p-8">
           <div className="flex items-center gap-2.5 lg:hidden mb-6">
-            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[var(--color-primary)] text-white">
+            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[var(--primary)] text-white">
               <Sprout className="h-5 w-5" />
             </div>
-            <span className="text-base font-bold text-[var(--color-ink)]">
+            <span className="text-base font-bold text-[var(--ink)]">
               AgroSmart Curumaní
             </span>
           </div>
 
-          <h1 className="text-2xl font-bold tracking-tight text-[var(--color-ink)]">
+          <h1 className="text-2xl font-bold tracking-tight text-[var(--ink)]">
             Acceso al panel técnico
           </h1>
-          <p className="mt-1.5 text-sm text-[var(--color-muted)]">
+          <p className="mt-1.5 text-[14px] text-[var(--muted)]">
             Ingresa con tu cuenta de técnico o administrador.
           </p>
 
           {error && (
             <div
               role="alert"
-              className="mt-5 rounded-xl border border-[#F8C6C6] bg-[var(--color-danger-soft)] p-3.5 text-xs text-[var(--color-danger)]"
+              className="mt-5 rounded-xl border border-[#F8C6C6] bg-[var(--danger-soft)] p-3.5 text-xs text-[var(--danger)]"
             >
-              <p className="font-semibold">
+              <p className="font-bold">
                 [{error.codigo}] {error.mensaje}
               </p>
               {error.detalle && <p className="mt-1 opacity-90">{error.detalle}</p>}
@@ -121,7 +121,7 @@ export function LoginView({ onSuccess }: LoginViewProps) {
           <form onSubmit={handleSubmit} className="mt-6 space-y-4">
             <CampoFormulario label="Correo institucional" htmlFor="login-email" required>
               <div className="relative">
-                <Mail className="pointer-events-none absolute left-3 top-2.5 h-4 w-4 text-[var(--color-muted)]" />
+                <Mail className="pointer-events-none absolute left-3.5 top-3.5 h-4 w-4 text-[var(--muted)]" />
                 <input
                   id="login-email"
                   type="email"
@@ -129,7 +129,7 @@ export function LoginView({ onSuccess }: LoginViewProps) {
                   autoComplete="email"
                   value={correo}
                   onChange={(e) => setCorreo(e.target.value)}
-                  className={`${INPUT_BASE_CLASS} pl-9`}
+                  className={`${INPUT_BASE_CLASS} pl-10`}
                   placeholder="nombre@agrosmart.co"
                 />
               </div>
@@ -137,7 +137,7 @@ export function LoginView({ onSuccess }: LoginViewProps) {
 
             <CampoFormulario label="Contraseña" htmlFor="login-password" required>
               <div className="relative">
-                <Lock className="pointer-events-none absolute left-3 top-2.5 h-4 w-4 text-[var(--color-muted)]" />
+                <Lock className="pointer-events-none absolute left-3.5 top-3.5 h-4 w-4 text-[var(--muted)]" />
                 <input
                   id="login-password"
                   type="password"
@@ -145,7 +145,7 @@ export function LoginView({ onSuccess }: LoginViewProps) {
                   autoComplete="current-password"
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
-                  className={`${INPUT_BASE_CLASS} pl-9`}
+                  className={`${INPUT_BASE_CLASS} pl-10`}
                   placeholder="••••••••"
                 />
               </div>

@@ -138,8 +138,8 @@ export function DatasetView() {
       </div>
 
       {/* Pestañas y Exportar */}
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[var(--color-line)] bg-[var(--color-surface)] p-4">
-        <div className="flex items-center gap-1.5 rounded-xl bg-[var(--color-bg)] p-1">
+      <div className="agro-card flex flex-wrap items-center justify-between gap-3 p-5">
+        <div className="flex flex-wrap items-center gap-2">
           {(
             [
               { key: 'pendiente', label: 'Pendientes' },
@@ -151,10 +151,10 @@ export function DatasetView() {
               key={t.key}
               type="button"
               onClick={() => setTab(t.key)}
-              className={`rounded-lg px-3.5 py-1.5 text-xs font-medium transition-colors cursor-pointer ${
+              className={`rounded-[50px] px-4 py-1.5 text-xs font-semibold transition-colors cursor-pointer ${
                 tab === t.key
-                  ? 'bg-[var(--color-surface)] text-[var(--color-ink)] shadow-xs'
-                  : 'text-[var(--color-muted)] hover:text-[var(--color-ink)]'
+                  ? 'bg-[var(--primary)] text-white border border-[var(--primary)]'
+                  : 'bg-[var(--surface)] text-[var(--muted)] border border-[var(--line)] hover:text-[var(--ink)]'
               }`}
             >
               {t.label}

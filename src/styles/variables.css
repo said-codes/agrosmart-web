@@ -1,0 +1,48 @@
+:root {
+  /* Colores de marca */
+  --primary: #2E7D32;
+  --primary-dark: #1B4D2E;
+  --primary-soft: #E3F1E4;
+
+  /* Fondos y superficies */
+  --bg: #F4F7F2;
+  --surface: #FFFFFF;
+
+  /* Textos */
+  --ink: #1F2933;
+  --muted: #6B7280;
+
+  /* Bordes */
+  --line: #E3E8E0;
+
+  /* Semáforos / Alertas */
+  --warn: #F59E0B;
+  --warn-soft: #FEF3C7;
+  --danger: #C62828;
+  --danger-soft: #FDE4E4;
+
+  /* Cacao (Detalles específicos del cultivo) */
+  --cacao: #6D4C41;
+  --cacao-soft: #F1E7E1;
+
+  /* Extras Web */
+  --sidebar-bg: #10261A;
+
+  /* Alias internos de compatibilidad */
+  --color-primary: var(--primary);
+  --color-primary-dark: var(--primary-dark);
+  --color-primary-soft: var(--primary-soft);
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-warn: var(--warn);
+  --color-warn-soft: var(--warn-soft);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --color-cacao: var(--cacao);
+  --color-cacao-soft: var(--cacao-soft);
+  --color-sidebar: var(--sidebar-bg);
+  --color-sidebar-hover: #193827;
+}

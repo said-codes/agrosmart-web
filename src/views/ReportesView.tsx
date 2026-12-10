@@ -182,36 +182,34 @@ export function ReportesView() {
 
   return (
     <div className="space-y-5">
-      {/* Barra superior de filtros */}
-      <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-[var(--color-line)] bg-[var(--color-surface)] p-4">
-        <div className="flex flex-wrap items-center gap-1.5 rounded-xl bg-[var(--color-bg)] p-1">
+      {/* Barra superior de filtros con píldoras */}
+      <div className="agro-card flex flex-wrap items-center justify-between gap-4 p-5">
+        <div className="flex flex-wrap items-center gap-2">
           {tabs.map((tab) => (
             <button
               key={tab.key}
               type="button"
               onClick={() => setEstadoFiltro(tab.key)}
-              className={`inline-flex items-center gap-2 rounded-lg px-3 py-1.5 text-xs font-medium transition-colors whitespace-nowrap cursor-pointer ${
+              className={`inline-flex items-center gap-2 rounded-[50px] px-4 py-1.5 text-xs font-semibold transition-colors whitespace-nowrap cursor-pointer ${
                 estadoFiltro === tab.key
-                  ? 'bg-[var(--color-surface)] text-[var(--color-ink)] shadow-xs'
-                  : 'text-[var(--color-muted)] hover:text-[var(--color-ink)]'
+                  ? 'bg-[var(--primary)] text-white border border-[var(--primary)]'
+                  : 'bg-[var(--surface)] text-[var(--muted)] border border-[var(--line)] hover:text-[var(--ink)]'
               }`}
             >
               <span>{tab.label}</span>
-              <span className="tabular-nums text-[11px] opacity-75">
-                {tab.count}
-              </span>
+              <span className="tabular-nums opacity-80">{tab.count}</span>
             </button>
           ))}
         </div>
 
         <div className="relative w-full sm:w-72">
-          <Search className="pointer-events-none absolute left-3 top-2.5 h-4 w-4 text-[var(--color-muted)]" />
+          <Search className="pointer-events-none absolute left-3.5 top-3 h-4 w-4 text-[var(--muted)]" />
           <input
             type="search"
             value={busqueda}
             onChange={(e) => setBusqueda(e.target.value)}
             placeholder="Buscar por vereda, enfermedad o ID..."
-            className={`${INPUT_BASE_CLASS} pl-9`}
+            className={`${INPUT_BASE_CLASS} pl-10`}
           />
         </div>
       </div>

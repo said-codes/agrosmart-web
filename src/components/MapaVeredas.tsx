@@ -72,7 +72,7 @@ export function MapaVeredas({
       const isSelected = v.id === selectedId;
 
       const poly = L.polygon(v.poligono, {
-        color: isSelected ? '#14261B' : fillColor,
+        color: isSelected ? '#10261A' : fillColor,
         weight: isSelected ? 3 : 1.5,
         fillColor,
         fillOpacity: isSelected ? 0.52 : 0.34,
@@ -105,27 +105,27 @@ export function MapaVeredas({
   }, [veredas, modoColor, selectedId, onSelectVereda]);
 
   return (
-    <div className="relative h-[480px] w-full overflow-hidden rounded-2xl border border-[var(--color-line)] bg-[#E8EFE5]">
+    <div className="agro-card relative h-[480px] w-full overflow-hidden bg-[#E8EFE5]">
       <div ref={containerRef} className="h-full w-full" />
 
       {/* Leyenda */}
-      <div className="pointer-events-auto absolute bottom-4 left-4 z-[400] rounded-xl border border-[var(--color-line)] bg-[var(--color-surface)]/95 px-3.5 py-2.5 text-xs shadow-sm backdrop-blur-xs">
-        <p className="font-semibold text-[var(--color-ink)]">
+      <div className="pointer-events-auto absolute bottom-4 left-4 z-[400] rounded-[16px] border border-[var(--line)] bg-[var(--surface)]/95 px-4 py-3 text-xs shadow-sm backdrop-blur-xs">
+        <p className="font-bold text-[var(--ink)]">
           {modoColor === 'riesgo'
             ? 'Nivel de riesgo climático'
             : 'Casos confirmados (30 días)'}
         </p>
-        <div className="mt-1.5 flex flex-wrap items-center gap-3 text-[11px] text-[var(--color-muted)]">
+        <div className="mt-1.5 flex flex-wrap items-center gap-3 text-xs text-[var(--muted)]">
           <span className="inline-flex items-center gap-1.5">
-            <span className="h-2.5 w-2.5 rounded-sm bg-[#2E7D32]" />
+            <span className="h-2.5 w-2.5 rounded-sm bg-[var(--primary)]" />
             {modoColor === 'riesgo' ? 'Bajo' : '0 confirmados'}
           </span>
           <span className="inline-flex items-center gap-1.5">
-            <span className="h-2.5 w-2.5 rounded-sm bg-[#F59E0B]" />
+            <span className="h-2.5 w-2.5 rounded-sm bg-[var(--warn)]" />
             {modoColor === 'riesgo' ? 'Medio' : '1–2 confirmados'}
           </span>
           <span className="inline-flex items-center gap-1.5">
-            <span className="h-2.5 w-2.5 rounded-sm bg-[#C62828]" />
+            <span className="h-2.5 w-2.5 rounded-sm bg-[var(--danger)]" />
             {modoColor === 'riesgo' ? 'Alto' : '3+ confirmados'}
           </span>
         </div>

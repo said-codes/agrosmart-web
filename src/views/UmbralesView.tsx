@@ -139,31 +139,31 @@ export function UmbralesView() {
       )}
 
       {/* Tarjeta resumen impacto en 30 días */}
-      <div className="rounded-2xl border border-[var(--color-line)] bg-[var(--color-surface)] p-5">
+      <div className="agro-card p-6">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div>
-            <h2 className="text-sm font-semibold text-[var(--color-ink)]">
+            <h2 className="text-base font-bold text-[var(--ink)]">
               Impacto actual en veredas (últimos 30 días)
             </h2>
-            <p className="text-xs text-[var(--color-muted)]">
+            <p className="text-[14px] text-[var(--muted)]">
               Cantidad de veredas clasificadas en riesgo medio o alto con los
               umbrales guardados en el servidor.
             </p>
           </div>
           <div className="flex items-center gap-3">
-            <div className="rounded-xl border border-[#FDE68A] bg-[var(--color-warn-soft)] px-4 py-2 text-center">
-              <span className="block text-[11px] font-medium text-[#92400E]">
+            <div className="rounded-xl border border-[#FDE68A] bg-[var(--warn-soft)] px-4 py-2 text-center">
+              <span className="block text-[12px] font-bold uppercase tracking-[0.5px] text-[var(--warn)]">
                 Riesgo medio
               </span>
-              <strong className="text-xl font-bold text-[#92400E] tabular-nums">
+              <strong className="text-xl font-bold text-[var(--warn)] tabular-nums">
                 {conteo.medio}
               </strong>
             </div>
-            <div className="rounded-xl border border-[#F8C6C6] bg-[var(--color-danger-soft)] px-4 py-2 text-center">
-              <span className="block text-[11px] font-medium text-[var(--color-danger)]">
+            <div className="rounded-xl border border-[#F8C6C6] bg-[var(--danger-soft)] px-4 py-2 text-center">
+              <span className="block text-[12px] font-bold uppercase tracking-[0.5px] text-[var(--danger)]">
                 Riesgo alto
               </span>
-              <strong className="text-xl font-bold text-[var(--color-danger)] tabular-nums">
+              <strong className="text-xl font-bold text-[var(--danger)] tabular-nums">
                 {conteo.alto}
               </strong>
             </div>
@@ -174,15 +174,15 @@ export function UmbralesView() {
       {/* Tarjetas por enfermedad */}
       {loading && umbrales.length === 0 ? (
         <div className="grid gap-6 lg:grid-cols-2">
-          <div className="h-80 rounded-2xl bg-[#EEF2EC] animate-pulse" />
-          <div className="h-80 rounded-2xl bg-[#EEF2EC] animate-pulse" />
+          <div className="h-80 rounded-[16px] bg-[#EEF2EC] animate-pulse" />
+          <div className="h-80 rounded-[16px] bg-[#EEF2EC] animate-pulse" />
         </div>
       ) : (
         <div className="grid gap-6 lg:grid-cols-2">
           {umbrales.map((u) => (
             <section
               key={u.id}
-              className="rounded-2xl border border-[var(--color-line)] bg-[var(--color-surface)] p-6 space-y-5"
+              className="agro-card p-6 space-y-5"
             >
               <div className="flex items-center justify-between border-b border-[var(--color-line)] pb-4">
                 <div>

@@ -22,7 +22,7 @@ Chart.register(
 export interface SerieBarras {
   label: string;
   data: number[];
-  color: string;
+  color?: string;
 }
 
 interface GraficoBarrasProps {
@@ -56,7 +56,7 @@ export function GraficoBarras({
         datasets: series.map((s) => ({
           label: s.label,
           data: s.data,
-          backgroundColor: s.color,
+          backgroundColor: s.color || '#2E7D32',
           borderRadius: 6,
           barPercentage: 0.65,
           categoryPercentage: 0.72,
@@ -73,20 +73,30 @@ export function GraficoBarras({
             labels: {
               boxWidth: 10,
               usePointStyle: true,
-              color: '#4B5563',
+              color: '#6B7280',
               font: { family: 'Inter, sans-serif', size: 12 },
             },
           },
         },
         scales: {
           x: {
-            grid: { display: horizontal },
-            ticks: { color: '#6B7280', font: { size: 11 }, precision: 0 },
+            border: { color: '#E3E8E0' },
+            grid: { display: horizontal, color: '#E3E8E0' },
+            ticks: {
+              color: '#6B7280',
+              font: { family: 'Inter, sans-serif', size: 12 },
+              precision: 0,
+            },
           },
           y: {
             beginAtZero: true,
-            grid: { display: !horizontal, color: '#EEF2EC' },
-            ticks: { color: '#6B7280', font: { size: 11 }, precision: 0 },
+            border: { color: '#E3E8E0' },
+            grid: { display: !horizontal, color: '#E3E8E0' },
+            ticks: {
+              color: '#6B7280',
+              font: { family: 'Inter, sans-serif', size: 12 },
+              precision: 0,
+            },
           },
         },
       },

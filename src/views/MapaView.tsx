@@ -2,8 +2,9 @@ import { ShieldCheck } from 'lucide-react';
 import { useCallback, useEffect, useState } from 'react';
 import { formatApiError } from '../api/client';
 import { mapaApi } from '../api/recursos';
-import { ChipNivel } from '../components/ChipNivel';
+import { FilterChip } from '../components/AppChip';
 import { INPUT_BASE_CLASS } from '../components/CampoFormulario';
+import { ChipNivel } from '../components/ChipNivel';
 import { MapaVeredas } from '../components/MapaVeredas';
 import type { MapaCasosResponse, VeredaMapa } from '../types/api';
 
@@ -49,120 +50,92 @@ export function MapaView() {
 
   return (
     <div className="space-y-5">
-      {/* Barra de filtros */}
-      <div className="rounded-2xl border border-[var(--color-line)] bg-[var(--color-surface)] p-4">
-        <div className="grid gap-3 md:grid-cols-4">
-          <div>
-            <label
-              htmlFor="filtro-enf"
-              className="mb-1 block text-xs font-semibold text-[var(--color-muted)]"
-            >
-              Enfermedad
-            </label>
-            <select
-              id="filtro-enf"
-              value={enfermedad}
-              onChange={(e) => setEnfermedad(e.target.value)}
-              className={INPUT_BASE_CLASS}
-            >
-              <option value="todas">Todas las enfermedades</option>
-              <option value="Moniliasis">Moniliasis (Cacao)</option>
-              <option value="Sigatoka negra">Sigatoka negra (Plátano)</option>
-            </select>
+      {/* Barra de filtros con chips en forma de píldora */}
+      <div className="agro-card p-5 space-y-4">
+        <div className="flex flex-wrap items-center justify-between gap-4">
+          <div className="flex flex-wrap items-center gap-2">
+            {[
+              { val: 'todas', label: 'Todas' },
+              { val: 'Moniliasis', label: 'Moniliasis' },
+              { val: 'Sigatoka negra', label: 'Sigatoka negra' },
+            ].map((op) => (
+              <FilterChip
+                key={op.val}
+                active={enfermedad === op.val}
+                onClick={() => setEnfermedad(op.val)}
+              >
+                {op.label}
+              </FilterChip>
+            ))}
+
+            <span
+              aria-hidden="true"
+              className="mx-1 h-5 w-px bg-[var(--line)] hidden sm:inline-block"
+            />
+
+            {[7, 15, 30].map((d) => (
+              <FilterChip
+                key={d}
+                active={dias === d}
+                onClick={() => setDias(d)}
+              >
+                {d} días
+              </FilterChip>
+            ))}
           </div>
 
-          <div>
-            <label
-              htmlFor="filtro-cultivo"
-              className="mb-1 block text-xs font-semibold text-[var(--color-muted)]"
-            >
-              Cultivo
-            </label>
+          <div className="flex flex-wrap items-center gap-3">
             <select
-              id="filtro-cultivo"
+              aria-label="Cultivo"
               value={cultivo}
               onChange={(e) => setCultivo(e.target.value)}
-              className={INPUT_BASE_CLASS}
+              className={`${INPUT_BASE_CLASS} !w-44`}
             >
               <option value="todos">Todos los cultivos</option>
               <option value="Cacao">Cacao</option>
               <option value="Plátano">Plátano</option>
             </select>
-          </div>
 
-          <div>
-            <label
-              htmlFor="filtro-dias"
-              className="mb-1 block text-xs font-semibold text-[var(--color-muted)]"
-            >
-              Periodo
-            </label>
-            <select
-              id="filtro-dias"
-              value={dias}
-              onChange={(e) => setDias(Number(e.target.value))}
-              className={INPUT_BASE_CLASS}
-            >
-              <option value={7}>Últimos 7 días</option>
-              <option value={15}>Últimos 15 días</option>
-              <option value={30}>Últimos 30 días</option>
-            </select>
-          </div>
-
-          <div>
-            <span className="mb-1 block text-xs font-semibold text-[var(--color-muted)]">
-              Colorear mapa por
-            </span>
-            <div className="flex rounded-[10px] border border-[var(--color-line)] bg-[var(--color-bg)] p-1">
-              <button
-                type="button"
+            <div className="flex items-center gap-1.5">
+              <FilterChip
+                active={modoColor === 'riesgo'}
                 onClick={() => setModoColor('riesgo')}
-                className={`flex-1 rounded-md py-1.5 text-xs font-medium transition-colors cursor-pointer ${
-                  modoColor === 'riesgo'
-                    ? 'bg-[var(--color-surface)] text-[var(--color-ink)] shadow-xs'
-                    : 'text-[var(--color-muted)]'
-                }`}
               >
-                Riesgo
-              </button>
-              <button
-                type="button"
+                Por riesgo
+              </FilterChip>
+              <FilterChip
+                active={modoColor === 'casos'}
                 onClick={() => setModoColor('casos')}
-                className={`flex-1 rounded-md py-1.5 text-xs font-medium transition-colors cursor-pointer ${
-                  modoColor === 'casos'
-                    ? 'bg-[var(--color-surface)] text-[var(--color-ink)] shadow-xs'
-                    : 'text-[var(--color-muted)]'
-                }`}
               >
-                Casos
-              </button>
+                Por casos
+              </FilterChip>
             </div>
           </div>
         </div>
 
-        <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-[var(--color-line)] pt-3 text-xs text-[var(--color-muted)]">
-          <span className="inline-flex items-center gap-1.5">
-            <ShieldCheck className="h-4 w-4 text-[var(--color-primary)]" />
+        <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[var(--line)] pt-3 text-[14px] text-[var(--muted)]">
+          <span className="inline-flex items-center gap-1.5 text-xs">
+            <ShieldCheck className="h-4 w-4 text-[var(--primary)]" />
             <span>
               {data?.nota_privacidad ||
                 'Privacidad: vista agregada por vereda sin ubicaciones exactas de fincas.'}
             </span>
           </span>
-          <span className="font-medium text-[var(--color-ink)]">
+          <span className="text-xs font-semibold text-[var(--ink)]">
             {data?.nota_demo || '[EJEMPLO – por validar]'}
           </span>
         </div>
       </div>
 
       {error ? (
-        <div className="rounded-2xl border border-[#F8C6C6] bg-[var(--color-danger-soft)] p-6 text-sm text-[var(--color-danger)]">
+        <div className="rounded-[16px] border border-[#F8C6C6] bg-[var(--danger-soft)] p-6 text-sm text-[var(--danger)]">
           {error}
         </div>
       ) : (
-        <div className="grid gap-5 lg:grid-cols-12">
+        <div className="grid gap-6 lg:grid-cols-12">
           <div className="lg:col-span-8">
             {loading && !data ? (
-              <div className="h-[480px] rounded-2xl border border-[var(--color-line)] bg-[#E8EFE5] animate-pulse" />
+              <div className="h-[480px] rounded-[16px] border border-[var(--line)] bg-[#E8EFE5] animate-pulse" />
             ) : (
               <MapaVeredas
                 veredas={veredas}
@@ -173,46 +146,46 @@ export function MapaView() {
             )}
           </div>
 
-          <aside className="lg:col-span-4 flex flex-col rounded-2xl border border-[var(--color-line)] bg-[var(--color-surface)] overflow-hidden">
-            <div className="border-b border-[var(--color-line)] px-5 py-4">
-              <h2 className="text-sm font-semibold text-[var(--color-ink)]">
+          <aside className="agro-card lg:col-span-4 flex flex-col overflow-hidden">
+            <div className="border-b border-[var(--line)] px-6 py-4">
+              <h2 className="text-base font-bold text-[var(--ink)]">
                 Resumen por vereda ({dias} días)
               </h2>
-              <p className="mt-0.5 text-xs text-[var(--color-muted)]">
-                Distingue casos confirmados vs. reportes pendientes (RN-11)
+              <p className="mt-0.5 text-[14px] text-[var(--muted)]">
+                Casos confirmados vs. reportes pendientes (RN-11)
               </p>
             </div>
 
             {seleccionada && (
-              <div className="border-b border-[var(--color-line)] bg-[var(--color-primary-soft)]/50 px-5 py-3.5">
+              <div className="border-b border-[var(--line)] bg-[var(--primary-soft)]/50 px-6 py-4">
                 <div className="flex items-center justify-between gap-2">
-                  <span className="text-sm font-bold text-[var(--color-ink)]">
+                  <span className="text-sm font-bold text-[var(--ink)]">
                     {seleccionada.nombre}
                   </span>
                   <ChipNivel nivel={seleccionada.riesgo} compact />
                 </div>
-                <div className="mt-2 grid grid-cols-3 gap-2 text-center text-xs">
-                  <div className="rounded-lg bg-[var(--color-surface)] px-2 py-1.5 border border-[var(--color-line)]">
-                    <span className="block text-[10px] text-[var(--color-muted)]">
+                <div className="mt-3 grid grid-cols-3 gap-2 text-center text-xs">
+                  <div className="rounded-xl bg-[var(--surface)] px-2 py-2 border border-[var(--line)]">
+                    <span className="block text-[11px] uppercase tracking-[0.5px] text-[var(--muted)]">
                       Reportados
                     </span>
-                    <strong className="text-sm font-bold text-[var(--color-ink)] tabular-nums">
+                    <strong className="text-base font-bold text-[var(--ink)] tabular-nums">
                       {seleccionada.reportados}
                     </strong>
                   </div>
-                  <div className="rounded-lg bg-[var(--color-surface)] px-2 py-1.5 border border-[var(--color-line)]">
-                    <span className="block text-[10px] text-[var(--color-muted)]">
+                  <div className="rounded-xl bg-[var(--surface)] px-2 py-2 border border-[var(--line)]">
+                    <span className="block text-[11px] uppercase tracking-[0.5px] text-[var(--muted)]">
                       Confirmados
                     </span>
-                    <strong className="text-sm font-bold text-[var(--color-danger)] tabular-nums">
+                    <strong className="text-base font-bold text-[var(--danger)] tabular-nums">
                       {seleccionada.confirmados}
                     </strong>
                   </div>
-                  <div className="rounded-lg bg-[var(--color-surface)] px-2 py-1.5 border border-[var(--color-line)]">
-                    <span className="block text-[10px] text-[var(--color-muted)]">
+                  <div className="rounded-xl bg-[var(--surface)] px-2 py-2 border border-[var(--line)]">
+                    <span className="block text-[11px] uppercase tracking-[0.5px] text-[var(--muted)]">
                       Pendientes
                     </span>
-                    <strong className="text-sm font-bold text-[var(--color-warn)] tabular-nums">
+                    <strong className="text-base font-bold text-[var(--warn)] tabular-nums">
                       {seleccionada.pendientes}
                     </strong>
                   </div>
@@ -220,9 +193,9 @@ export function MapaView() {
               </div>
             )}
 
-            <div className="flex-1 overflow-y-auto divide-y divide-[var(--color-line)] max-h-[340px]">
+            <div className="flex-1 overflow-y-auto divide-y divide-[var(--line)] max-h-[340px]">
               {veredas.length === 0 ? (
-                <p className="p-6 text-center text-xs text-[var(--color-muted)]">
+                <p className="p-6 text-center text-[14px] text-[var(--muted)]">
                   No hay veredas que coincidan con el filtro seleccionado.
                 </p>
               ) : (
@@ -231,21 +204,28 @@ export function MapaView() {
                     key={v.id}
                     type="button"
                     onClick={() => setSelectedId(v.id)}
-                    className={`w-full px-5 py-3 text-left transition-colors cursor-pointer ${
+                    className={`w-full px-6 py-3.5 text-left transition-colors cursor-pointer ${
                       v.id === selectedId
-                        ? 'bg-[var(--color-primary-soft)]/40'
-                        : 'hover:bg-[var(--color-bg)]'
+                        ? 'bg-[var(--primary-soft)]/50'
+                        : 'hover:bg-[var(--bg)]'
                     }`}
                   >
                     <div className="flex items-center justify-between gap-2">
-                      <span className="text-sm font-medium text-[var(--color-ink)]">
+                      <span className="text-sm font-semibold text-[var(--ink)]">
                         {v.nombre}
                       </span>
                       <ChipNivel nivel={v.riesgo} compact />
                     </div>
-                    <div className="mt-1 flex items-center justify-between text-xs text-[var(--color-muted)] tabular-nums">
+                    <div className="mt-1 flex items-center justify-between text-xs text-[var(--muted)] tabular-nums">
                       <span>
-                        Confirmados: <strong className="text-[var(--color-ink)]">{v.confirmados}</strong> · Pendientes: <strong className="text-[var(--color-ink)]">{v.pendientes}</strong>
+                        Confirmados:{' '}
+                        <strong className="text-[var(--ink)]">
+                          {v.confirmados}
+                        </strong>{' '}
+                        · Pendientes:{' '}
+                        <strong className="text-[var(--ink)]">
+                          {v.pendientes}
+                        </strong>
                       </span>
                       <span>{v.cultivos.join(', ')}</span>
                     </div>

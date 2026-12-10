@@ -50,6 +50,17 @@ const GRUPOS: GrupoMenu[] = [
   'ADMINISTRACIÓN',
 ];
 
+function getInitials(nombre: string): string {
+  const parts = nombre
+    .replace(/^(Ing\.|Téc\.)\s*/i, '')
+    .trim()
+    .split(/\s+/);
+  return parts
+    .slice(0, 2)
+    .map((p) => p[0]?.toUpperCase() || '')
+    .join('');
+}
+
 export function AppLayout({
   currentPath,
   onNavigate,
@@ -67,16 +78,16 @@ export function AppLayout({
   };
 
   const sidebarContent = (
-    <div className="flex h-full flex-col bg-[var(--color-sidebar)] text-white">
+    <div className="flex h-full flex-col bg-[var(--sidebar-bg)] text-white">
       <div className="flex h-[72px] items-center gap-3 border-b border-white/10 px-5 shrink-0">
-        <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[var(--color-primary)] text-white shrink-0">
+        <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[var(--primary)] text-white shrink-0">
           <Sprout className="h-5 w-5" />
         </div>
         <div className="min-w-0">
           <p className="text-sm font-bold tracking-tight text-white truncate">
             AgroSmart
           </p>
-          <p className="text-[11px] text-[#A8C4B0] truncate">
+          <p className="text-xs text-[#A8C4B0] truncate">
             Curumaní · Cesar
           </p>
         </div>
@@ -96,7 +107,7 @@ export function AppLayout({
 
           return (
             <div key={grupo}>
-              <p className="px-3 mb-1.5 text-[10px] font-semibold tracking-wider text-[#82A38C]">
+              <p className="px-3 mb-1.5 text-[11px] font-semibold tracking-[0.5px] text-[#82A38C] uppercase">
                 {grupo}
               </p>
               <ul className="space-y-1">
@@ -107,9 +118,9 @@ export function AppLayout({
                       <button
                         type="button"
                         onClick={() => handleSelect(item.path)}
-                        className={`flex w-full items-center gap-3 rounded-[10px] px-3 py-2 text-left text-[13px] font-medium transition-colors whitespace-nowrap cursor-pointer ${
+                        className={`flex w-full items-center gap-3 rounded-[10px] px-3 py-2.5 text-left text-[13px] font-medium transition-colors whitespace-nowrap cursor-pointer ${
                           isActive
-                            ? 'bg-[var(--color-primary)] text-white'
+                            ? 'bg-[var(--primary)] text-white font-semibold'
                             : 'text-[#D6E4DA] hover:bg-[var(--color-sidebar-hover)] hover:text-white'
                         }`}
                       >
@@ -137,7 +148,7 @@ export function AppLayout({
   );
 
   return (
-    <div className="flex min-h-screen bg-[var(--color-bg)]">
+    <div className="flex min-h-screen bg-[var(--bg)]">
       {/* Barra lateral escritorio 240px */}
       <aside className="hidden lg:block w-[240px] shrink-0 sticky top-0 h-screen">
         {sidebarContent}
@@ -167,21 +178,21 @@ export function AppLayout({
       {/* Columna principal */}
       <div className="flex min-w-0 flex-1 flex-col">
         {/* Barra superior 72px */}
-        <header className="sticky top-0 z-30 flex h-[72px] items-center justify-between gap-4 border-b border-[var(--color-line)] bg-[var(--color-surface)] px-6">
+        <header className="sticky top-0 z-30 flex h-[72px] items-center justify-between gap-4 border-b border-[var(--line)] bg-[var(--surface)] px-6 lg:px-8">
           <div className="flex items-center gap-3 min-w-0">
             <button
               type="button"
               onClick={() => setMobileMenuOpen(true)}
               aria-label="Abrir menú"
-              className="rounded-lg border border-[var(--color-line)] p-2 text-[var(--color-ink)] lg:hidden"
+              className="rounded-lg border border-[var(--line)] p-2 text-[var(--ink)] lg:hidden"
             >
               <Menu className="h-4 w-4" />
             </button>
             <div className="min-w-0">
-              <h1 className="text-lg font-bold tracking-tight text-[var(--color-ink)] truncate">
+              <h1 className="text-lg font-bold tracking-tight text-[var(--ink)] truncate">
                 {activeRoute.titulo}
               </h1>
-              <p className="text-xs text-[var(--color-muted)] truncate">
+              <p className="text-[14px] text-[var(--muted)] truncate">
                 {activeRoute.subtitulo}
               </p>
             </div>
@@ -190,13 +201,23 @@ export function AppLayout({
           <div className="flex items-center gap-4 shrink-0">
             {user && (
               <div className="flex items-center gap-3">
-                <div className="hidden sm:block text-right">
-                  <p className="text-xs font-semibold text-[var(--color-ink)] whitespace-nowrap">
-                    {user.nombre}
-                  </p>
-                  <p className="text-[11px] text-[var(--color-muted)] whitespace-nowrap">
-                    {user.rol === 'admin' ? 'Administrador' : 'Técnico de campo'}
-                  </p>
+                <div className="flex items-center gap-2.5">
+                  <div
+                    aria-hidden="true"
+                    className="flex h-9 w-9 items-center justify-center rounded-full bg-[var(--primary-soft)] text-xs font-bold text-[var(--primary-dark)] shrink-0"
+                  >
+                    {getInitials(user.nombre)}
+                  </div>
+                  <div className="hidden sm:block text-left">
+                    <p className="text-sm font-semibold text-[var(--ink)] whitespace-nowrap leading-tight">
+                      {user.nombre}
+                    </p>
+                    <p className="text-xs text-[var(--muted)] whitespace-nowrap">
+                      {user.rol === 'admin'
+                        ? 'Administrador'
+                        : 'Técnico de campo'}
+                    </p>
+                  </div>
                 </div>
                 <button
                   type="button"
@@ -204,9 +225,9 @@ export function AppLayout({
                     await logout();
                     onNavigate('/login');
                   }}
-                  className="inline-flex items-center gap-1.5 rounded-[10px] border border-[var(--color-line)] bg-[var(--color-surface)] px-3 py-1.5 text-xs font-medium text-[var(--color-ink)] hover:bg-[var(--color-bg)] whitespace-nowrap cursor-pointer"
+                  className="inline-flex items-center gap-1.5 rounded-[14px] border border-[var(--line)] bg-transparent px-3.5 py-2 text-xs font-semibold text-[var(--ink)] hover:bg-[var(--bg)] whitespace-nowrap cursor-pointer"
                 >
-                  <LogOut className="h-3.5 w-3.5 text-[var(--color-muted)]" />
+                  <LogOut className="h-3.5 w-3.5 text-[var(--muted)]" />
                   <span>Salir</span>
                 </button>
               </div>
@@ -214,7 +235,7 @@ export function AppLayout({
           </div>
         </header>
 
-        <main className="flex-1 p-6">
+        <main className="flex-1 p-6 lg:p-8">
           <div className="mx-auto max-w-[1280px]">{children}</div>
         </main>
       </div>

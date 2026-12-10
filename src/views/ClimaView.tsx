@@ -107,12 +107,12 @@ export function ClimaView() {
   return (
     <div className="space-y-6">
       {/* Controles de vereda y rango */}
-      <div className="flex flex-wrap items-end justify-between gap-4 rounded-2xl border border-[var(--color-line)] bg-[var(--color-surface)] p-4">
+      <div className="agro-card flex flex-wrap items-end justify-between gap-4 p-5">
         <div className="flex flex-wrap items-end gap-4">
           <div className="w-64">
             <label
               htmlFor="clima-vereda"
-              className="mb-1 block text-xs font-semibold text-[var(--color-muted)]"
+              className="mb-1.5 block text-[12px] font-semibold uppercase tracking-[0.5px] text-[var(--muted)]"
             >
               Vereda monitoreada
             </label>
@@ -134,19 +134,19 @@ export function ClimaView() {
           </div>
 
           <div>
-            <span className="mb-1 block text-xs font-semibold text-[var(--color-muted)]">
+            <span className="mb-1.5 block text-[12px] font-semibold uppercase tracking-[0.5px] text-[var(--muted)]">
               Rango temporal
             </span>
-            <div className="flex rounded-[10px] border border-[var(--color-line)] bg-[var(--color-bg)] p-1">
+            <div className="flex flex-wrap items-center gap-2">
               {(['24h', '7d', '30d'] as const).map((r) => (
                 <button
                   key={r}
                   type="button"
                   onClick={() => setRango(r)}
-                  className={`rounded-md px-3.5 py-1.5 text-xs font-medium transition-colors cursor-pointer ${
+                  className={`rounded-[50px] px-4 py-2 text-xs font-semibold transition-colors cursor-pointer ${
                     rango === r
-                      ? 'bg-[var(--color-surface)] text-[var(--color-ink)] shadow-xs'
-                      : 'text-[var(--color-muted)]'
+                      ? 'bg-[var(--primary)] text-white border border-[var(--primary)]'
+                      : 'bg-[var(--surface)] text-[var(--muted)] border border-[var(--line)] hover:text-[var(--ink)]'
                   }`}
                 >
                   {r === '24h' ? '24 h' : r === '7d' ? '7 días' : '30 días'}
@@ -156,17 +156,17 @@ export function ClimaView() {
           </div>
         </div>
 
-        <span className="text-xs font-medium text-[var(--color-muted)]">
+        <span className="text-xs font-semibold text-[var(--muted)]">
           {data?.nota_demo || '[EJEMPLO – por validar]'}
         </span>
       </div>
 
       {/* Tarjeta de riesgo hoy + gráfico */}
       <div className="grid gap-6 lg:grid-cols-12">
-        <section className="lg:col-span-4 rounded-2xl border border-[var(--color-line)] bg-[var(--color-surface)] p-5 flex flex-col justify-between">
+        <section className="agro-card lg:col-span-4 p-6 flex flex-col justify-between">
           <div>
             <div className="flex items-center justify-between gap-2">
-              <h2 className="text-sm font-semibold text-[var(--color-ink)]">
+              <h2 className="text-base font-bold text-[var(--ink)]">
                 Riesgo de hoy · {data?.vereda_nombre || '—'}
               </h2>
               {hoy && <ChipNivel nivel={hoy.nivel} />}
@@ -178,26 +178,26 @@ export function ClimaView() {
                 <div
                   className={`h-2.5 rounded-l-full ${
                     hoy?.nivel === 'bajo'
-                      ? 'bg-[#2E7D32]'
-                      : 'bg-[#2E7D32]/25'
+                      ? 'bg-[var(--primary)]'
+                      : 'bg-[var(--primary)]/20'
                   }`}
                 />
                 <div
                   className={`h-2.5 ${
                     hoy?.nivel === 'medio'
-                      ? 'bg-[#F59E0B]'
-                      : 'bg-[#F59E0B]/25'
+                      ? 'bg-[var(--warn)]'
+                      : 'bg-[var(--warn)]/20'
                   }`}
                 />
                 <div
                   className={`h-2.5 rounded-r-full ${
                     hoy?.nivel === 'alto'
-                      ? 'bg-[#C62828]'
-                      : 'bg-[#C62828]/25'
+                      ? 'bg-[var(--danger)]'
+                      : 'bg-[var(--danger)]/20'
                   }`}
                 />
               </div>
-              <div className="mt-1.5 flex justify-between text-[11px] text-[var(--color-muted)]">
+              <div className="mt-1.5 flex justify-between text-xs text-[var(--muted)]">
                 <span>Bajo</span>
                 <span>Medio</span>
                 <span>Alto</span>

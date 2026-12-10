@@ -203,9 +203,9 @@ export function VeredasView() {
 
   return (
     <div className="space-y-5">
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[var(--color-line)] bg-[var(--color-surface)] p-4">
-        <div className="text-xs text-[var(--color-muted)]">
-          <p className="font-medium text-[var(--color-ink)]">
+      <div className="agro-card flex flex-wrap items-center justify-between gap-3 p-5">
+        <div className="text-[14px] text-[var(--muted)]">
+          <p className="font-bold text-[var(--ink)]">
             Sincronización con la app móvil [EJEMPLO – por validar]
           </p>
           <p className="mt-0.5">

@@ -26,7 +26,7 @@ Chart.register(
 export interface SerieLinea {
   label: string;
   data: number[];
-  color: string;
+  color?: string;
   yAxisID?: 'y' | 'y1';
   fill?: boolean;
 }
@@ -63,18 +63,22 @@ export function GraficoLineas({
       type: 'line',
       data: {
         labels,
-        datasets: series.map((s) => ({
-          label: s.label,
-          data: s.data,
-          borderColor: s.color,
-          backgroundColor: s.fill ? `${s.color}20` : 'transparent',
-          borderWidth: 2,
-          pointRadius: 3,
-          pointHoverRadius: 5,
-          tension: 0.3,
-          fill: Boolean(s.fill),
-          yAxisID: s.yAxisID || 'y',
-        })),
+        datasets: series.map((s) => {
+          const stroke = s.color || '#2E7D32';
+          return {
+            label: s.label,
+            data: s.data,
+            borderColor: stroke,
+            backgroundColor: s.fill ? `${stroke}1A` : 'transparent',
+            borderWidth: 2,
+            pointRadius: 2.5,
+            pointHoverRadius: 4.5,
+            pointBackgroundColor: stroke,
+            tension: 0.3,
+            fill: Boolean(s.fill),
+            yAxisID: s.yAxisID || 'y',
+          };
+        }),
       },
       options: {
         responsive: true,
@@ -87,23 +91,30 @@ export function GraficoLineas({
             labels: {
               boxWidth: 10,
               usePointStyle: true,
-              color: '#4B5563',
+              color: '#6B7280',
               font: { family: 'Inter, sans-serif', size: 12 },
             },
           },
         },
         scales: {
           x: {
-            grid: { display: false },
-            ticks: { color: '#6B7280', font: { size: 11 } },
+            grid: { color: '#E3E8E0', drawOnChartArea: false },
+            border: { color: '#E3E8E0' },
+            ticks: { color: '#6B7280', font: { family: 'Inter, sans-serif', size: 12 } },
           },
           y: {
             position: 'left',
             title: yLabel
-              ? { display: true, text: yLabel, color: '#6B7280', font: { size: 11 } }
+              ? {
+                  display: true,
+                  text: yLabel,
+                  color: '#6B7280',
+                  font: { family: 'Inter, sans-serif', size: 12 },
+                }
               : undefined,
-            grid: { color: '#EEF2EC' },
-            ticks: { color: '#6B7280', font: { size: 11 } },
+            border: { color: '#E3E8E0' },
+            grid: { color: '#E3E8E0' },
+            ticks: { color: '#6B7280', font: { family: 'Inter, sans-serif', size: 12 } },
           },
           ...(dualAxis
             ? {
@@ -114,11 +125,12 @@ export function GraficoLineas({
                         display: true,
                         text: y1Label,
                         color: '#6B7280',
-                        font: { size: 11 },
+                        font: { family: 'Inter, sans-serif', size: 12 },
                       }
                     : undefined,
+                  border: { color: '#E3E8E0' },
                   grid: { drawOnChartArea: false },
-                  ticks: { color: '#6B7280', font: { size: 11 } },
+                  ticks: { color: '#6B7280', font: { family: 'Inter, sans-serif', size: 12 } },
                 },
               }
             : {}),

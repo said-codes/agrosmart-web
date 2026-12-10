@@ -37,16 +37,16 @@ export function DataTable<T>({
 }: DataTableProps<T>) {
   if (error) {
     return (
-      <div className="rounded-2xl border border-[#F8C6C6] bg-[var(--color-danger-soft)] p-6 text-center">
-        <p className="text-sm font-semibold text-[var(--color-danger)]">
+      <div className="rounded-[16px] border border-[#F8C6C6] bg-[var(--danger-soft)] p-6 text-center">
+        <p className="text-sm font-bold text-[var(--danger)]">
           No se pudieron cargar los datos
         </p>
-        <p className="mt-1 text-xs text-[var(--color-ink)]">{error}</p>
+        <p className="mt-1 text-[14px] text-[var(--ink)]">{error}</p>
         {onRetry && (
           <button
             type="button"
             onClick={onRetry}
-            className="mt-3 rounded-lg bg-[var(--color-danger)] px-3.5 py-1.5 text-xs font-medium text-white hover:bg-[#a61f1f] cursor-pointer"
+            className="mt-3 rounded-[14px] bg-[var(--danger)] px-4 py-2 text-xs font-semibold text-white hover:bg-[#a61f1f] cursor-pointer"
           >
             Reintentar
           </button>
@@ -56,16 +56,16 @@ export function DataTable<T>({
   }
 
   return (
-    <div className="overflow-hidden rounded-2xl border border-[var(--color-line)] bg-[var(--color-surface)]">
+    <div className="agro-card overflow-hidden">
       <div className="overflow-x-auto">
         <table className="w-full table-fixed border-collapse text-left text-sm">
           <thead>
-            <tr className="border-b border-[var(--color-line)] bg-[#F5F7F4]">
+            <tr className="border-b border-[var(--line)] bg-[var(--bg)]">
               {columns.map((col) => (
                 <th
                   key={col.key}
                   style={col.width ? { width: col.width } : undefined}
-                  className={`px-4 py-3 text-xs font-semibold text-[var(--color-muted)] ${
+                  className={`px-4 py-3.5 text-[12px] font-semibold uppercase tracking-[0.5px] text-[var(--muted)] ${
                     col.align === 'right'
                       ? 'text-right'
                       : col.align === 'center'
@@ -78,10 +78,10 @@ export function DataTable<T>({
               ))}
             </tr>
           </thead>
-          <tbody className="divide-y divide-[var(--color-line)]">
+          <tbody className="divide-y divide-[var(--line)]">
             {loading ? (
               Array.from({ length: 5 }).map((_, idx) => (
-                <tr key={`skel-${idx}`}>
+                <tr key={`skel-${idx}`} className="h-[56px]">
                   {columns.map((col) => (
                     <td key={col.key} className="px-4 py-3.5">
                       <div className="h-4 w-4/5 rounded bg-[#EEF2EC] animate-pulse" />
@@ -95,10 +95,10 @@ export function DataTable<T>({
                   colSpan={columns.length}
                   className="px-6 py-12 text-center"
                 >
-                  <p className="text-sm font-semibold text-[var(--color-ink)]">
+                  <p className="text-sm font-bold text-[var(--ink)]">
                     {emptyTitle}
                   </p>
-                  <p className="mt-1 text-xs text-[var(--color-muted)]">
+                  <p className="mt-1 text-[14px] text-[var(--muted)]">
                     {emptyDescription}
                   </p>
                   {emptyAction && <div className="mt-4">{emptyAction}</div>}
@@ -112,18 +112,18 @@ export function DataTable<T>({
                   <tr
                     key={key}
                     onClick={onSelectRow ? () => onSelectRow(row) : undefined}
-                    className={`transition-colors ${
+                    className={`min-h-[56px] transition-colors ${
                       onSelectRow ? 'cursor-pointer' : ''
                     } ${
                       isSelected
-                        ? 'bg-[var(--color-primary-soft)]/70'
-                        : 'hover:bg-[#F9FBF8]'
+                        ? 'bg-[var(--primary-soft)]'
+                        : 'hover:bg-[var(--bg)]/60'
                     }`}
                   >
                     {columns.map((col) => (
                       <td
                         key={col.key}
-                        className={`px-4 py-3 align-middle text-[var(--color-ink)] ${
+                        className={`px-4 py-3.5 align-middle text-[var(--ink)] ${
                           col.align === 'right'
                             ? 'text-right tabular-nums'
                             : col.align === 'center'

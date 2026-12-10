@@ -218,16 +218,16 @@ export function DosisView() {
       </div>
 
       {/* Filtros y botón */}
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[var(--color-line)] bg-[var(--color-surface)] p-4">
+      <div className="agro-card flex flex-wrap items-center justify-between gap-3 p-5">
         <div className="flex flex-wrap items-center gap-3">
           <div className="relative w-64">
-            <Search className="pointer-events-none absolute left-3 top-2.5 h-4 w-4 text-[var(--color-muted)]" />
+            <Search className="pointer-events-none absolute left-3.5 top-3 h-4 w-4 text-[var(--muted)]" />
             <input
               type="search"
               value={busqueda}
               onChange={(e) => setBusqueda(e.target.value)}
               placeholder="Buscar producto o fuente..."
-              className={`${INPUT_BASE_CLASS} pl-9`}
+              className={`${INPUT_BASE_CLASS} pl-10`}
             />
           </div>
 
